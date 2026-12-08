@@ -1,0 +1,10 @@
+DOCUMENT: APT package management
+DOMAIN: Enterprise IT helpdesk / Ubuntu Server
+SOURCE: Ubuntu Server documentation — Install and manage packages
+SOURCE_URL: https://ubuntu.com/server/docs/how-to/software/package-management/
+NOTES:
+APT is the recommended command-line tool for managing Debian packages on Ubuntu. The local package index describes packages available from the repositories configured on the system. Refresh the index with `sudo apt update` before installing or upgrading software.
+Install a package with `sudo apt install <package>`. Remove an installed package while generally leaving its configuration files with `sudo apt remove <package>`. The `--purge` option also removes package configuration files, so use it only when that is intended and permitted by the change process.
+Upgrade installed packages with the usual sequence `sudo apt update` followed by `sudo apt upgrade`. Review the proposed package changes before confirming them, particularly on production servers. The Ubuntu documentation notes that `apt` is intended for interactive use; scripts should generally use `apt-get` instead.
+If a package operation fails, capture the complete error, check network/repository availability, disk space, and whether another package-management process is active. Avoid deleting lock files blindly because that can corrupt package-management state. Use an approved maintenance window and change process for system-wide upgrades.
+Examples: `sudo apt update`, `sudo apt install openssh-server`, `sudo apt remove nmap`, and `sudo apt upgrade`.

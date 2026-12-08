@@ -1,0 +1,9 @@
+DOCUMENT: Local user accounts and privilege management
+DOMAIN: Enterprise IT helpdesk / Ubuntu Server
+SOURCE: Ubuntu Server documentation — User management
+SOURCE_URL: https://ubuntu.com/server/docs/how-to/security/user-management/
+NOTES:
+Ubuntu disables direct login to the administrative root account by default. Administrators normally perform privileged tasks through `sudo`, which uses the administrator's own credentials and provides an audit trail. The installer-created user is commonly added to the `sudo` group.
+The `adduser` utility is the recommended interactive approach for creating local users on Ubuntu/Debian systems. Local account information is represented in `/etc/passwd`, while local group information is represented in `/etc/group`. These files do not necessarily describe centrally managed accounts; directory services such as Active Directory or LDAP may provide additional identities.
+Only grant administrative group membership to users with an approved need. Verify a user's identity and access request before changing privileges. On systems where the standard sudo group configuration is in place, an administrator can add an approved user with `sudo usermod -aG sudo <username>`; the user may need to start a new login session before the new group membership is reflected.
+Useful checks include `id <username>`, `groups <username>`, `getent passwd <username>`, and reviewing `/etc/sudoers` through the safe `visudo` editor rather than editing it directly. Never share passwords or store them in a ticket.

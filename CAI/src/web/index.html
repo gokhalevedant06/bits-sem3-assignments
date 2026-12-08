@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceMate · FitZone — chat + live trace</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --ink: #1d2433; --muted: #6b7385; --line: #e2e5eb;
+    --accent: #2563eb; --bot: #eef2f7; --me: #2563eb; --ok: #15803d; --bad: #b91c1c; --warn: #b45309;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg);
+         display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 10px 16px; background: var(--panel);
+           border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0 14px 6px 0; white-space: nowrap; }
+  header h1 small { color: var(--muted); font-weight: 400; }
+  label { display: flex; flex-direction: column; font-size: 11px; color: var(--muted); gap: 2px; }
+  select, input, button { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  #sessionInfo { font-size: 12px; color: var(--muted); margin-left: auto; text-align: right; padding-bottom: 4px; }
+  main { flex: 1; display: grid; grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.2fr); gap: 12px; padding: 12px; min-height: 0; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; min-height: 0; }
+  section > h2 { font-size: 13px; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+  section > h2 .spacer { flex: 1; }
+  section > h2 label { flex-direction: row; align-items: center; font-weight: 400; font-size: 12px; }
+  section > h2 button { padding: 3px 8px; font-size: 12px; }
+  #chat { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { flex-shrink: 0; max-width: 82%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.bot { background: var(--bot); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.me { background: var(--me); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg.err { background: #fde8e8; color: var(--bad); align-self: stretch; max-width: none; font-size: 13px; }
+  .msg.thinking { color: var(--muted); font-style: italic; }
+  #confirmBar { display: none; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); background: #fffbeb; font-size: 13px; }
+  #confirmBar.show { display: flex; }
+  #confirmBar span { flex: 1; }
+  #confirmBar .yes { background: var(--ok); border-color: var(--ok); color: #fff; }
+  #confirmBar .no { color: var(--bad); }
+  form#send { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
+  form#send input { flex: 1; }
+  #trace { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; }
+  .turn { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+  .turn > .head { background: #f8fafc; padding: 6px 10px; font-weight: 600; border-bottom: 1px solid var(--line); display: flex; gap: 8px; }
+  .turn > .head .q { font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ev { display: grid; grid-template-columns: 74px 1fr; gap: 8px; padding: 5px 10px; border-bottom: 1px dashed var(--line); }
+  .ev:last-child { border-bottom: 0; }
+  .tag { font: 600 10.5px var(--mono); padding: 2px 6px; border-radius: 4px; text-align: center; align-self: start; color: #fff; }
+  .t-LLM { background: #7c3aed; } .t-BUDGET { background: #0e7490; } .t-TOOL { background: #2563eb; }
+  .t-CHECK, .t-RECOVERY { background: #b45309; } .t-GUARD { background: #be123c; } .t-MEMORY { background: #047857; }
+  .t-STATE, .t-SESSION, .t-RUN { background: #475569; } .t-GRAPH { background: #0f766e; } .t-FAST { background: #65a30d; } .t-MEMBER { background: #94a3b8; } .t-BOT { background: #1d2433; }
+  .body .kv { font-family: var(--mono); font-size: 11.5px; color: #334155; word-break: break-word; }
+  .body .k { color: var(--muted); }
+  .body .txt { margin-top: 2px; color: #475569; font-family: var(--mono); font-size: 11px; white-space: pre-wrap; word-break: break-word;
+               max-height: 5.5em; overflow: hidden; }
+  .body .txt.open { max-height: none; }
+  .ok { color: var(--ok); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+  .cut { background: #fef3c7; border-radius: 4px; padding: 1px 4px; color: var(--warn); font-weight: 600; }
+  .raw { display: none; grid-column: 1 / -1; font: 10.5px var(--mono); color: var(--muted); white-space: pre-wrap; word-break: break-all;
+         background: #f8fafc; padding: 4px 6px; border-radius: 4px; }
+  #trace.showraw .raw { display: block; }
+  .summary { background: #f1f5f9; padding: 6px 10px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .summary b { font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); text-align: center; margin-top: 30px; }
+  footer { text-align: center; font-size: 11px; color: var(--muted); padding: 0 0 8px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>ServiceMate <small>· FitZone gym</small></h1>
+  <label>Member
+    <select id="member"></select>
+  </label>
+  <label id="otherWrap" style="display:none">Member ID
+    <input id="otherId" placeholder="e.g. M007" size="7">
+  </label>
+  <label>Method <select id="method"></select></label>
+  <label>Date <input id="date" type="date" value="2026-12-08"></label>
+  <label>Time <input id="time" type="time" value="10:00"></label>
+  <button id="newBtn" class="primary">New session</button>
+  <div id="sessionInfo">No session yet</div>
+</header>
+
+<main>
+  <section>
+    <h2>Chat</h2>
+    <div id="chat"><div class="empty">Pick a member and method, then press <b>New session</b>.</div></div>
+    <div id="confirmBar"><span id="confirmText"></span>
+      <button class="yes" id="yesBtn">Confirm</button><button class="no" id="noBtn">Cancel</button></div>
+    <form id="send"><input id="text" placeholder="Type a message and press Enter…" autocomplete="off" disabled>
+      <button class="primary" id="sendBtn" disabled>Send</button></form>
+  </section>
+
+  <section>
+    <h2>Live trace <span class="spacer"></span>
+      <label><input type="checkbox" id="rawToggle"> show raw log lines</label>
+      <button id="clearBtn">Clear trace</button></h2>
+    <div id="trace"><div class="empty">Every AI call, tool call, budget cut and guard appears here, one block per message.</div></div>
+  </section>
+</main>
+<footer>Local demo only (127.0.0.1). Personal details are masked in the trace exactly as in <code>logs/web.log</code>.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+let busy = false, turnNo = 0;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  let data = {};
+  try { data = await r.json(); } catch (e) { throw new Error("The server did not answer properly. Is `python -m src.web` still running?"); }
+  if (!r.ok) throw new Error(data.error || `Server error ${r.status}`);
+  return data;
+}
+
+async function loadMembers() {
+  try {
+    const d = await api("/members");
+    $("member").innerHTML = d.members.map(m =>
+      `<option value="${m.id}">${m.id} · ${esc(m.first_name)} · ${m.plan}${m.status !== "active" ? " (" + m.status + ")" : ""}</option>`
+    ).join("") + `<option value="__other">Other…</option>`;
+    $("method").innerHTML = Object.entries(d.methods).map(([k, v]) => `<option value="${k}" ${k === "5" ? "selected" : ""}>${esc(v)}</option>`).join("");
+  } catch (e) { addMsg("err", e.message); }
+}
+$("member").onchange = () => { $("otherWrap").style.display = $("member").value === "__other" ? "" : "none"; };
+
+function addMsg(role, text) {
+  const chat = $("chat");
+  chat.querySelector(".empty")?.remove();
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+function setPending(p) {
+  $("confirmBar").classList.toggle("show", !!p);
+  $("confirmText").textContent = p ? "Waiting for your OK: " + (p.summary || p.tool) : "";
+}
+
+function setBusy(b) {
+  busy = b;
+  $("text").disabled = b || !window.sessionOn; $("sendBtn").disabled = b || !window.sessionOn;
+  $("yesBtn").disabled = b; $("noBtn").disabled = b; $("newBtn").disabled = b;
+}
+
+// ---------- trace rendering ----------
+const KEYS = {   // which fields to show first for each kind (the rest follow)
+  LLM: ["purpose", "prompt_tokens", "completion_tokens", "latency_ms", "finish_reason", "within_limit", "error"],
+  BUDGET: ["used", "limit", "sections", "cut", "shrunk", "strategy"],
+  TOOL: ["tool", "args", "phase", "ok", "error", "summary", "attempt"],
+  CHECK: ["ok", "errors", "attempt"], RECOVERY: ["success", "attempts"],
+};
+const HIDE = {LLM: ["model", "temperature", "max_tokens", "counted_prompt_tokens", "cost_usd"], BOT: []};
+
+function fmt(v) {
+  if (v === null || v === undefined) return "-";
+  if (Array.isArray(v) && !v.length) return "-";
+  if (typeof v === "object") return Array.isArray(v) ? v.map(fmt).join(", ") : Object.entries(v).map(([k, x]) => `${k}:${fmt(x)}`).join(", ");
+  return String(v);
+}
+function kv(k, v, kind) {
+  let val = esc(fmt(v));
+  if ((k === "ok" || k === "success" || k === "within_limit") && v !== null && v !== undefined) val = `<span class="${v ? "ok" : "bad"}">${val}</span>`;
+  if (k === "error" && v) val = `<span class="bad">${val}</span>`;
+  if (kind === "BUDGET" && (k === "cut" || k === "shrunk") && v && v !== "-" && (!Array.isArray(v) || v.length)) val = `<span class="cut">${val}</span>`;
+  if (kind === "LLM" && k === "latency_ms" && typeof v === "number") val = (v / 1000).toFixed(2) + " s";
+  if (kind === "BUDGET" && k === "used") return `<span class="k">used</span> <b>${val}</b>`;
+  if (kind === "BUDGET" && k === "limit") return `/ <b>${val}</b>`;
+  return `<span class="k">${esc(k)}=</span>${val}`;
+}
+function evHtml(e) {
+  const f = e.fields || {}, kind = e.kind;
+  if (kind === "MEMBER" || kind === "BOT") return "";   // shown as chat bubbles + summary
+  const first = (KEYS[kind] || []).filter(k => k in f);
+  const rest = Object.keys(f).filter(k => !first.includes(k) && !(HIDE[kind] || []).includes(k));
+  let body = [...first, ...rest].map(k => kv(k, f[k], kind)).join("  ");
+  if (kind === "TOOL" && !f.phase) body = `<span class="k">phase=</span>read  ` + body;
+  const text = e.text ? `<div class="txt" title="click to expand" onclick="this.classList.toggle('open')">${esc(e.text)}</div>` : "";
+  const label = kind === "LLM" ? `LLM` : kind;
+  return `<div class="ev"><span class="tag t-${kind}">${label}</span><div class="body"><div class="kv">${body}</div>${text}</div>
+          <div class="raw">${esc(e.raw)}</div></div>`;
+}
+function summaryHtml(trace) {
+  const bot = [...trace].reverse().find(e => e.kind === "BOT");
+  if (!bot) return "";
+  const f = bot.fields || {};
+  const tot = (f.prompt_tokens || 0) + (f.completion_tokens || 0);
+  const cuts = trace.filter(e => e.kind === "BUDGET" && e.fields?.cut && e.fields.cut !== "-" && (!Array.isArray(e.fields.cut) || e.fields.cut.length)).length;
+  return `<div class="summary"><span>AI calls <b>${f.llm_calls ?? 0}</b></span>
+    <span>tokens <b>${tot}</b> (${f.prompt_tokens || 0} in / ${f.completion_tokens || 0} out)</span>
+    <span>time <b>${((f.latency_ms || 0) / 1000).toFixed(2)} s</b></span>
+    <span>repairs <b>${f.repairs ?? 0}</b></span>
+    <span>fallback <b class="${f.fallback ? "bad" : "ok"}">${f.fallback ? "yes" : "no"}</b></span>
+    <span>prompts cut <b>${cuts}</b></span>
+    ${f.pending ? `<span>pending <b>${esc(f.pending)}</b></span>` : ""}
+    ${f.executed ? `<span>executed <b class="ok">${esc(fmt(f.executed))}</b></span>` : ""}</div>`;
+}
+function addTrace(title, trace) {
+  const box = $("trace");
+  box.querySelector(".empty")?.remove();
+  const div = document.createElement("div");
+  div.className = "turn";
+  div.innerHTML = `<div class="head">#${++turnNo} <span class="q">${esc(title)}</span></div>` +
+    (trace.map(evHtml).join("") || `<div class="ev"><span class="tag t-STATE">INFO</span><div class="body">No events</div></div>`) +
+    summaryHtml(trace);
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+$("rawToggle").onchange = () => $("trace").classList.toggle("showraw", $("rawToggle").checked);
+$("clearBtn").onclick = () => { $("trace").innerHTML = `<div class="empty">Trace cleared.</div>`; };
+
+// ---------- session + messages ----------
+async function newSession() {
+  const member = $("member").value === "__other" ? $("otherId").value.trim() : $("member").value;
+  if (!member) return addMsg("err", "Type a member ID first.");
+  setBusy(true);
+  $("chat").innerHTML = ""; setPending(null);
+  const wait = addMsg("bot thinking", "Starting session…");
+  try {
+    const d = await api("/start", {member, method: $("method").value, date: $("date").value, time: $("time").value});
+    wait.remove();
+    window.sessionOn = true;
+    $("sessionInfo").innerHTML = `${esc(d.method)} · member <b>${esc(d.member)}</b> · ${esc(d.date)} ${esc(d.time)}<br>model ${esc(d.model)} · session ${esc(d.session_id)}${d.resumed ? " · <b>resumed</b>" : ""}`;
+    if (d.warning) addMsg("err", d.warning);
+    d.messages.forEach(m => addMsg("bot", m.text));
+    setPending(d.pending);
+    addTrace(`New session: ${d.member}, ${d.method}`, d.trace);
+  } catch (e) { wait.remove(); window.sessionOn = false; addMsg("err", e.message); }
+  setBusy(false);
+  $("text").focus();
+}
+
+async function send(text) {
+  if (busy || !text) return;
+  addMsg("me", text);
+  setBusy(true);
+  const wait = addMsg("bot thinking", "thinking…");
+  try {
+    const d = await api("/message", {text});
+    wait.remove();
+    addMsg("bot", d.reply);
+    setPending(d.pending);
+    addTrace(text, d.trace);
+  } catch (e) { wait.remove(); addMsg("err", e.message); }
+  setBusy(false);
+  $("text").focus();
+}
+
+$("newBtn").onclick = newSession;
+$("send").onsubmit = ev => { ev.preventDefault(); const t = $("text").value.trim(); $("text").value = ""; send(t); };
+$("yesBtn").onclick = () => send("yes");
+$("noBtn").onclick = () => send("no");
+loadMembers();
+</script>
+</body>
+</html>

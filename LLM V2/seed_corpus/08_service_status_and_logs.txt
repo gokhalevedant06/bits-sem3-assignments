@@ -1,0 +1,9 @@
+DOCUMENT: Linux service and log triage
+DOMAIN: Enterprise IT helpdesk / Ubuntu Server
+SOURCE: Ubuntu Server documentation and standard systemd administration interfaces
+SOURCE_URL: https://ubuntu.com/server/docs/
+NOTES:
+For a failed Linux service, gather evidence before restarting it. Use `sudo systemctl status <service>` to inspect the unit's current state and recent status output. Use `sudo journalctl -u <service> -n 100 --no-pager` to review recent logs for the unit. The `-u` selector filters journal entries to the named service.
+`sudo systemctl restart <service>` restarts a service; `sudo systemctl reload <service>` asks a service to reload its configuration when the unit and application support reload. These operations are not interchangeable. Check the service documentation before choosing one.
+After a restart or configuration change, re-check `systemctl status`, inspect new journal entries, and perform a small functional test. If the service immediately fails again, capture the exact error and escalate with the service name, host, timestamps, recent change, and relevant log excerpt. Do not repeatedly restart a service without understanding the failure, especially when it serves production traffic.
+Useful commands: `systemctl list-units --failed`, `sudo systemctl status nginx.service`, `sudo journalctl -u nginx.service -n 100 --no-pager`, and `sudo systemctl restart nginx.service` when restart is approved.

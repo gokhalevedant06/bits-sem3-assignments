@@ -1,0 +1,9 @@
+DOCUMENT: Host firewall administration with UFW
+DOMAIN: Enterprise IT helpdesk / Ubuntu Server
+SOURCE: Ubuntu Server documentation — Firewall
+SOURCE_URL: https://ubuntu.com/server/docs/how-to/security/firewalls/
+NOTES:
+Ubuntu's default host-firewall frontend is UFW (Uncomplicated Firewall). It provides a simpler interface for common IPv4 and IPv6 host firewall rules. A fresh UFW configuration is initially disabled. Check the existing policy before changing it with `sudo ufw status` or `sudo ufw status verbose`.
+To allow SSH on its standard port, use `sudo ufw allow 22`; to deny that port, use `sudo ufw deny 22`. Use the actual port and protocol required by the service rather than opening broad access unnecessarily. To view rules with their numbers, run `sudo ufw status numbered`. A numbered rule can be removed with `sudo ufw delete <rule>`.
+A source-specific SSH rule can restrict access to a known management host or subnet, for example `sudo ufw allow proto tcp from 192.0.2.10 to any port 22`. Replace the documentation example address with the organisation's approved management address; do not copy example addresses into production.
+Use `sudo ufw --dry-run allow 80` to preview the resulting rules without applying them. Enable UFW only after confirming that the required administrative access is allowed. Never respond to a remote-access incident by disabling all firewall protection without an approved change.

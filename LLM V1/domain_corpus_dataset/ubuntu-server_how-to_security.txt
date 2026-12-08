@@ -1,0 +1,29 @@
+# Security
+
+While a fresh Ubuntu installation is usually safe for immediate use, there are some additional steps you can take to introduce a layered approach to your system’s security. If you are new to Ubuntu, you may want to refer to our Introduction to security first for a general overview.
+
+## General configuration
+
+Users and groups management for setting up user accounts, permissions and password policies Firewalls are recommended for network security AppArmor limits permissions and access for the software running on your system Console security for an additional physical security barrier TPM-backed LUKS decryption to automate decryption of disks Auditing with auditd records security-relevant events such as account changes and AppArmor denials
+
+## Authentication
+
+These tools are particularly useful for more advanced or complex setups.
+
+how-to-kerberos is a network authentication protocol providing identity verification for distributed systems how-to-network-user-authentication-with-sssd handles authentication, user/group information and authorisation from disparate network sources Smart card authentication provides a physical authentication method
+
+## Cryptography
+
+The Secure Shell (SSH) cryptographic protocol that provides secure channels on an unsecured network. In Ubuntu, OpenSSH is the most commonly used implementation of SSH. It provides a suite of utilities for encrypting data transfers and can also be used for remote login and authentication.
+
+Obtain TLS certificates covers both Let’s Encrypt (for internet-facing servers) and running your own Certificate Authority (CA) for internal networks
+
+## Virtual Private Network (VPN)
+
+VPNs are commonly used to provide encrypted, secure access to a network. Two of the most popular choices in Ubuntu are OpenVPN and WireGuard VPN.
+
+OpenVPN is a well-established option that supports many platforms besides Linux how-to-wireguard-vpn is a modern and performant option that removes a lot of the complexity from configuring a VPN
+
+## See also
+
+Explanation: Introduction to security Explanation: Security topics Reference: security-architecture

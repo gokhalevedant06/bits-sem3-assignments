@@ -1,0 +1,43 @@
+# Windows activation or validation fails with error code 0x8004FE33
+
+## Symptoms
+
+Windows activation or validation fails when you try to activate Windows operating systems over the Internet.
+
+Additionally, you may receive one or more of the following errors:
+
+Error code: 0x80004005 Description: License Activation (SLUI.exe) failed.
+
+Error code: 0x8004FE33 Description: Acquisition of Secure Processor Certificate failed.
+
+The activation failure does not prompt you for credentials.
+
+These problems may occur when you connect to the Internet through a proxy server on which Basic authentication is enabled.
+
+[!Note] If the proxy server is configured for Basic authentication, the server requires that you type a username and a password. However, the activation user interface does not let you enter these credentials. Therefore, the Basic authentication fails, and activation fails.
+
+If you experience other errors than those mentioned above when you try to activate Windows, go to the following Windows websites for more troubleshooting information:
+
+Get help with activation errors Why can’t I activate Windows?
+
+## Workaround
+
+Method 1: Activate Windows by telephone Use the Windows Activation Wizard to activate Windows through the automated telephone system. To do this, follow these steps for your version of the operating system.
+
+1. Swipe in from the right edge of the screen, and then tap Search. Or, if you’re using a mouse, point to the lower-right corner of the screen, and then select Search. 2. Type SLUI 04, and then tap or select the displayed icon to open the wizard.
+
+Method 2: Configure the proxy server to disable Basic authentication Configure the proxy server to disable Basic authentication. For information about how to use this method, see the documentation that is included with the proxy software.
+
+Method 3: Configure the proxy server to exclude URLs for certificate revocation lists Configure the proxy server to exclude the URLs for the certificate revocation lists (CRLs) from the requirements for Basic authentication. To do this, configure the following list of CRLs to be unauthenticated on the proxy server:
+
+<URL> <URL> <URL> <URL> <URL> 04.crl <URL> <URL> <URL> <URL> <URL> <URL> <URL> <URL> <URL> For information about how to use this method, see the documentation that is included with the proxy software.
+
+[!Note] Microsoft cannot supply IP addresses or ranges of the servers listed above. The URL must be used.
+
+## More information
+
+For more information, see:
+
+Volume activation for Windows. Troubleshoot Windows activation error codes.
+
+If these articles don’t help you resolve the problem, search the Microsoft Knowledge Base for more information. To search the Microsoft Knowledge Base, go to Microsoft Support. Type the text of the error message that you receive, or type a description of the problem.

@@ -1,0 +1,21 @@
+# How to connect to a wireless network
+
+This article describes how to connect to a wireless network.
+
+## Introduction
+
+This article describes how to connect to a wireless network in Windows Vista.
+
+## More information
+
+The software that you were using together with Windows XP to connect to wireless networks is incompatible with Windows Vista. Alternatively, you can use Windows Vista to configure the wireless networks.
+
+To connect to a wireless network in Windows Vista, follow these steps:
+
+1. Click Start , and then click Connect to.
+
+2. Click the wireless network to which you want to connect, and then click Connect.
+
+[!NOTE] During the connection process, you may be prompted for a Wired Equivalent Privacy (WEP) key. If you do not have this key, contact the administrator of the wireless network for help.
+
+For more information about how to connect to wireless networks by using Windows Vista, visit the following Microsoft Web site: <URL> For Wireless Wide Area Networks (2.5G/3G), the communication software is provided by the wireless carriers. Contact the IT manager of the company or call the wireless carrier that is providing the service for Windows Vista-compatible software.

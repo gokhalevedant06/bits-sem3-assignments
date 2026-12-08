@@ -1,0 +1,9 @@
+DOCUMENT: Disk capacity and logical volume management
+DOMAIN: Enterprise IT helpdesk / Ubuntu Server
+SOURCE: Ubuntu Server documentation — How to manage logical volumes
+SOURCE_URL: https://ubuntu.com/server/docs/how-to/storage/manage-logical-volumes/
+NOTES:
+When a server reports low disk space, identify the affected mounted filesystem before deleting files. `df -h` reports filesystem capacity in human-readable units. `du` can help identify directories consuming space; use it with an appropriate path and scope, for example `sudo du -xhd1 /var` on GNU/Linux systems that support these options. Check logs, caches, application data, and container storage according to local retention policy.
+Logical Volume Management (LVM) uses physical volumes (PVs), volume groups (VGs), and logical volumes (LVs). The Ubuntu Server guide describes initializing a physical volume with `pvcreate`, creating a volume group with `vgcreate`, and creating a logical volume with `lvcreate`. Commands that modify block devices must be checked against the actual device names and approved storage plan.
+The guide shows extending a logical volume and its filesystem together with `sudo lvextend --resizefs --size +5g <vg>/<lv>`, provided the filesystem supports resizing and the volume group has sufficient free space. Verify free extents and filesystem support before proceeding; take or verify backups and follow change controls.
+Useful inspection commands include `df -h`, `df -i`, `du`, `lsblk`, `pvs`, `vgs`, and `lvs`. Never assume a disk or partition name such as `/dev/sda1` is correct on a different host.

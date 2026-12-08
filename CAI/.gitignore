@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/gym.db
+tests/tmp/
+# logs/ and tests/results/ are kept on purpose: the unedited final-run logs are part of the submission
+
+# personal test chats (not report evidence)
+logs/chat.log
+
+logs/web.log
+.claude/
+data/gym.db-*

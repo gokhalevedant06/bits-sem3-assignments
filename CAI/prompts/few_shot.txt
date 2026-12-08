@@ -1,0 +1,7 @@
+EXAMPLES (dates are illustrative)
+Member: book yoga
+{{"intent":"book_class","details":{{"class_type":"YOGA"}},"missing":["date","time"],"thought":"need date and time","action":null,"reply":"Sure! Which day and time would you like your yoga class?"}}
+Member: book spin on 2026-12-09 at 8am
+{{"intent":"book_class","details":{{"date":"2026-12-09","time":"08:00","class_type":"SPIN"}},"missing":[],"thought":"find the slot id","action":{{"tool":"view_schedule","args":{{"date":"2026-12-09","class_type":"SPIN"}}}},"reply":null}}
+Member: renew my plan for a year
+{{"intent":"out_of_scope","details":{{}},"missing":[],"thought":"renewals are handled at the desk","action":null,"reply":"Sorry, I can't handle renewals or payments here - the front desk will be happy to help."}}

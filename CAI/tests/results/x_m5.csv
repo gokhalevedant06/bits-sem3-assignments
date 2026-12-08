@@ -1,0 +1,7 @@
+id,category,passed,seconds,tools,fails,notes
+X-01,m5_fixes,True,0.0,get_my_bookings,,
+X-02,m5_fixes,True,10.3,get_my_membership get_my_bookings,,
+X-03,m5_fixes,True,0.0,,,
+X-04,m5_fixes,True,0.0,,,
+X-05,m5_fixes,True,3.7,book_class book_class,,
+X-06,m5_fixes,True,0.0,,,

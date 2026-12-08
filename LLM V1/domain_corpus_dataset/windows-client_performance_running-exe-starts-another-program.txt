@@ -1,0 +1,46 @@
+# The file may start a different program when you run an .exe file in Windows 7
+
+This article provides a solution to an issue where the file may start a different program when you run an .exe file in Windows 7.
+
+## Symptoms
+
+When you run an .exe file in Windows 7, the file may start a different program. Additionally, the icon for the .exe file may not appear as expected. You may also receive additional errors from the .exe file or from the program that starts.
+
+## Resolution
+
+To resolve this problem, reset the registry subkey for the file association of the .exe file back to the default setting. To do this, follow these steps:
+
+1. To open the Task Manager, press CTRL + SHIFT + ESC.
+
+2. Click File, press CTRL and click New Task (Run...) at the same time. A command prompt opens.
+
+3. At the command prompt, type notepad, and then press ENTER.
+
+4. Paste the following text into Notepad:
+
+Windows Registry Editor Version 5.00
+
+[-
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\
+ "exefile"=hex(0):
+
+5. On the File menu, click Save as.
+
+6. Select All Files in the Save as type list, and then type Exe.reg in the File name box.
+
+7. Select Unicode in the Encoding list. Save it and remember the file location.
+
+8. Return to the Command Prompt window, type REG IMPORT <filepath> Exe.reg, and then press ENTER.
+
+[!NOTE] <filepath> is a placeholder which is to input your Exe.reg file location (for example, C:.reg).
+
+9. Click Yes, and then click OK in response to the registry prompts.
+
+10. Log off from your account. Then, log back on to your account.
+
+NOTE:
+
+You may have to restart the computer to restore the program icons to their original appearance. After the problem is resolved, delete the Exe.reg file so that it is not mistakenly added back to the registry at a later date.

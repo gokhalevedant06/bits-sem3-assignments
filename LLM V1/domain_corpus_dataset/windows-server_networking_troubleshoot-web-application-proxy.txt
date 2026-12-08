@@ -1,0 +1,129 @@
+# Troubleshoot Web Application Proxy
+
+## This article is relevant for the on-premises version of Web Application Proxy. To enable secure access to on-premises applications over the cloud, see the Microsoft Entra Application Proxy content.
+
+## Applies to: Windows Server 2022, Windows Server 2019, Windows Server 2016
+
+## This section provides troubleshooting procedures for Web Application Proxy including event explanations and solutions. There are three places where errors are displayed:
+
+## In the Web Application Proxy administrator console
+
+## Each event ID listed in the administrator console can be viewed in the Windows Event Viewer and corresponding descriptions and solutions are found below.
+
+## Open Event Viewer and look for events related to Web Application Proxy under Applications and Services Logs > Microsoft > Windows > Web Application Proxy > Admin.
+
+## If needed, detailed logs are available by turning on analytics and debugging logs and turning on the Web Application Proxy session log, found in the Windows Event Viewer under \Microsoft\Windows\Web Application Proxy\Admin.
+
+## In PowerShell errors
+
+## Events for issues encountered during configuration are displayed in PowerShell.
+
+## All errors are presented to the PowerShell user using standard PowerShell error prompts. All PowerShell cmdlets are logged as events. All events that occur in PowerShell are listed in the Windows Event Viewer with the ID number 12016, and are defined below in the PowerShell section.
+
+## In the Best Practices Analyzer
+
+## These events are described in the Best Practices Analyzer for Web Application Proxy.
+
+## PowerShell messages
+
+Event or symptom Possible cause Resolution The trust certificate (“ADFS ProxyTrust - <WAP machine name>”) isn’t valid This could be caused by any of the following:
+
+Make sure the clocks are synchronized. Run the Install- WebApplicationProxy cmdlet.
+
+Configuration data wasn’t found in AD FS This may be because Web Application Proxy wasn’t fully installed yet or because of changes in the AD FS database or corruption of the database.
+
+Run the Install- WebApplicationProxy cmdlet An error occurred when Web Application Proxy tried to read configuration from AD FS.
+
+This may indicate that AD FS isn’t reachable, or that AD FS encountered an internal problem trying to read configuration from the AD FS database.
+
+Verify that AD FS is reachable and working properly.
+
+The configuration data stored in AD FS is corrupted or Web Application Proxy was unable to parse it.
+
+This may occur if the configuration data was modified in AD FS.
+
+Restart the Web Application Proxy service. If the problem persists, run the Install- WebApplicationProxy cmdlet.
+
+## Administrator console events
+
+## The following administrator console events are indicative of authentication errors, invalid tokens or expired cookies.
+
+Event or symptom Possible cause 11005 The global configuration AccessCookiesEncryptionKey parameter was changed by the PowerShell cmdlet: Set- WebApplicationProxyConfiguration - RegenerateAccessCookiesEncryptionKey No action is required and the user was red 12000 Web Application Proxy can’t access the Web Application Proxy configuration using the cmdlet Get- WebApplicationProxyConfiguration/Application. This is caused by lack of connectivity with AD FS or the need to renew trust with AD FS.
+
+Check connectivity w <URL> 06/FederationMeta established between Proxy. If these solutio WebApplicationPro 12003 This may indicate that the Web Application Proxy and the AD FS aren’t connected or that they don’t receive the same configuration.
+
+Check connectivity w <URL> 06/FederationMeta established between Proxy. If these solutio WebApplicationPro 12004 This event may indicate that the Web Application Proxy and the AD FS aren’t connected or that they don’t receive the same configuration.
+
+Check connectivity w <URL> 06/FederationMeta established between Proxy. If these solutio WebApplicationPro 12008 This event may indicate incorrect configuration between Web Application Proxy and the backend application server, or a problem in time and date configuration on both machines.
+
+The backend server Web Application Prox Web Application Prox are configured corre 12011 This event may indicate that the Web Application Proxy and the AD FS aren’t connected or that they don’t receive the same configuration. If you ran the AccessCookiesEncryptionKey parameter was changed by Set- WebApplicationProxyConfiguration - RegenerateAccessCookiesEncryptionKey PowerShell cmdlet, this event is normal and requires no resolution steps.
+
+Check connectivity w <URL> 06/FederationMeta established between Proxy. If these solutio WebApplicationPro 12027 This event may indicate incorrect configuration between Web Application Proxy and the domain controller server, or a problem in time and date configuration on both machines.
+
+The domain controlle by Web Application P Web Application Prox are configured corre Make sure the Web A same domain as the domain controller es Proxy. Make sure tha Web Application Prox synchronized.
+
+13012 Make sure you upda Application Proxy ca it automatically upda 13013 Web Application Proxy and AD FS don’t have synchronized clocks.
+
+Synchronize the cloc AD FS.
+
+13014 This may indicate an issue with the AD FS configuration.
+
+Check your AD FS co the default configura 13015 This could indicate clocks that aren’t synchronized.
+
+If you’re working wit machines, make sur machines is synchro 13016 There’s a problem with the STS configuration. Fix the UPN claim co 13019 This event may indicate incorrect configuration between Web Application Proxy and the domain controller server, or a problem in time and date configuration on both machines.
+
+The domain controlle by Web Application P Web Application Prox are configured corre Make sure the Web A same domain as the domain controller es Proxy. Make sure tha Web Application Prox synchronized.
+
+13020 This event may indicate incorrect configuration between Web Application Proxy and the domain controller server, or a problem in time and date configuration on both machines.
+
+The domain controlle by Web Application P Web Application Prox are configured corre Make sure the Web A same domain as the domain controller es Proxy. Make sure tha Web Application Prox synchronized.
+
+13022 This event may indicate incorrect configuration between Web Application Proxy and the backend application server, or a problem in time and date configuration on both machines.
+
+The backend server Web Application Prox Web Application Prox are configured corre configuration on the application server ar 13025 This event may indicate a problem in time and date configuration.
+
+Make sure that the c the time and date of FS are synchronized configured for the W 13026 This event may indicate a problem in time and date configuration.
+
+Make sure that the c the time and date of FS are synchronized configured for the W 13028 This event may indicate a problem in time and date configuration.
+
+Make sure that the c the time and date of FS are synchronized 13030 This event may indicate a problem in time and date configuration.
+
+Make sure that the c the time and date of FS are synchronized configured for the W 13031 This event may indicate a problem in time and date configuration.
+
+Make sure that the c the time and date of FS are synchronized configured for the W 13032 This event may indicate a problem in time and date configuration.
+
+Make sure that the c the time and date of FS are synchronized configured for the W 13033 This event may indicate a problem in time and date configuration.
+
+Make sure that the c the time and date of FS are synchronized configured for the W 13034 This event may indicate a problem in time and date configuration.
+
+Make sure that the c the time and date of FS are synchronized configured for the W
+
+## The following administrator console events are indicative of problems having to do with configuration such as provisioning, requests that aren’t successful, backend servers that are unreachable and buffer overflows.
+
+Event or symptom Possible cause Resolution 12019 A possible cause for the event is that another service is listening to the same URL.
+
+The admin must make sure that no one listens or binds to the same URLs. To check this, run the command: netsh http show urlacl. If this URL is used by another component running on the Web Application Proxy machine, either remove it, or use a different URL to publish the applications through Web Application Proxy.
+
+12020 A possible cause for the event is that another service has a reservation on the same URL.
+
+The admin must make sure that no one binds to the same URLs. To check this, run the command: netsh http show urlacl. If this URL is used by another component running on the Web Application Proxy machine, either remove it, or use a different URL to publish the applications through Web Application Proxy.
+
+12021 Unable to create and set a configuration record of SSL certificate data.
+
+Make sure that the certificate thumbprints that are configured for Web Application Proxy applications are installed on all the Web Application Proxy machines with a private key in the local computer store.
+
+13001 One or more errors were found in the Secure Sockets Layer (SSL) certificate sent by the server. This could indicate that the backend server provided an SSL that wasn’t valid or that there’s no trust between the Web Validate a backend server SSL certificate. Make sure that the Web Application Proxy machine is configured with the right root CAs to trust the backend server certificate.
+
+Application Proxy and the backend server.
+
+13006 When the error code is 0x80072ee7, the failure is caused by the inability to resolve the backend server URL. Other error codes are described in WinHttpSendRequest function (winhttp.h)
+
+Check that the backend server URL is correct and that its name can be resolved correctly from the Web Application Proxy machine.
+
+13007 The back-end server request timed out or is slow or unresponsive.
+
+Check the backend server configuration. If it’s slow, check the connectivity to the backend server, and also consider changing the Web Application Proxy global configuration parameter cmdlet for InactiveTransactionsTimeoutSec.
+
+## References
+
+## What’s New in Web Application Proxy in Windows Server 2016 Working with Web Application Proxy Web Application Proxy Walkthrough Guide

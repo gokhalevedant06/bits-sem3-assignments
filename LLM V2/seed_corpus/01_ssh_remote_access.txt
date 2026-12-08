@@ -1,0 +1,10 @@
+DOCUMENT: Secure remote access with OpenSSH
+DOMAIN: Enterprise IT helpdesk / Ubuntu Server
+SOURCE: Ubuntu Server documentation — OpenSSH server
+SOURCE_URL: https://ubuntu.com/server/docs/how-to/security/openssh-server/
+NOTES:
+OpenSSH provides encrypted remote administration and file transfer over the SSH protocol. The server daemon is sshd. Install the server component with `sudo apt install openssh-server`; the client tools are installed separately with `sudo apt install openssh-client`.
+The primary server configuration file is `/etc/ssh/sshd_config`. Ubuntu also includes configuration snippets from `/etc/ssh/sshd_config.d/`. The first value set for most directives is used, so administrators should inspect included snippets when a setting appears not to take effect.
+Before restarting after a configuration edit, validate syntax with `sudo sshd -t`. If validation succeeds, apply the change with `sudo systemctl restart ssh.service`. A remote administrator should keep an existing session open while testing a second connection, to reduce the chance of losing access.
+For an SSH connection failure, separate the checks: confirm the service is active, verify the server address and route, check that TCP port 22 is allowed by the host and upstream firewalls, and inspect service logs. Do not disable the firewall wholesale as a troubleshooting shortcut.
+Operational commands: `sudo systemctl status ssh.service`, `sudo journalctl -u ssh.service -n 50 --no-pager`, `sudo sshd -t`, and `sudo ufw status`.

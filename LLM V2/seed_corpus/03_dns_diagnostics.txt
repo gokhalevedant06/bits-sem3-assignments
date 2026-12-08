@@ -1,0 +1,10 @@
+DOCUMENT: DNS troubleshooting and BIND9 basics
+DOMAIN: Enterprise IT helpdesk / Ubuntu Server
+SOURCE: Ubuntu Server documentation — Domain Name Service (DNS)
+SOURCE_URL: https://ubuntu.com/server/docs/how-to/networking/install-dns/
+NOTES:
+DNS maps host names (fully qualified domain names) to IP addresses and supports the reverse lookup from IP addresses to names. When an application cannot resolve a host name, first determine whether the issue is name resolution or basic network connectivity.
+The `dnsutils` package provides common DNS testing utilities. Install it when required with `sudo apt install dnsutils`, then use tools such as `dig` to query a name server. Compare the result with a known-good resolver and check whether the failure affects one host or many hosts.
+Ubuntu's BIND9 configuration files are under `/etc/bind`. The main configuration file is `/etc/bind/named.conf`, which includes files such as `named.conf.options`, `named.conf.local`, and `named.conf.default-zones`. A caching name server can use upstream forwarders configured in the options file. Substitute real, approved DNS server addresses; documentation example addresses are placeholders.
+After changing BIND configuration, restart the service with `sudo systemctl restart bind9.service`. Verify service status and test resolution again with `dig`. If the machine uses a different resolver implementation, inspect that resolver's active configuration rather than editing BIND files on a host that is not running BIND.
+Useful checks include `getent hosts example.com`, `dig example.com`, `resolvectl status` (where systemd-resolved is in use), `ip route`, and `sudo systemctl status bind9.service`.

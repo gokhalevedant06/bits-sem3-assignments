@@ -1,0 +1,9 @@
+DOCUMENT: Network interface diagnostics and Netplan
+DOMAIN: Enterprise IT helpdesk / Ubuntu Server
+SOURCE: Ubuntu Server documentation — Configuring networks
+SOURCE_URL: https://ubuntu.com/server/docs/explanation/networking/configuring-networks/
+NOTES:
+For network incidents, determine whether the failure is local to one host, limited to one subnet, or affects a wider service. Inspect interface state and assigned addresses with `ip address` and inspect the routing table with `ip route`. Test the gateway before testing an external destination; distinguish routing failures from DNS failures.
+Ubuntu Server uses Netplan for declarative network configuration. Netplan configuration is stored as YAML under `/etc/netplan/`. YAML indentation and key names matter. Review the current configuration before modifying it and preserve a backup of the existing file.
+When testing a new Netplan configuration remotely, `sudo netplan try` is safer than immediately applying a change because it provides a rollback opportunity if connectivity is lost. After validating the configuration, `sudo netplan apply` applies it. Remote changes should be coordinated with the network team and performed through an approved change window.
+Useful diagnostics include `ip link`, `ip address`, `ip route`, `resolvectl status` (where available), `ping` to a known gateway, and `sudo netplan get`. Do not expose sensitive network details or internal addresses in public tickets.

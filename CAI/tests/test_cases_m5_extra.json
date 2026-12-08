@@ -1,0 +1,17 @@
+{
+  "_about": "Extra cases for the Method 5 fixes (F1, F2, F6). NOT part of the frozen 42-case plan; run them on Method 2 and Method 5 to show the difference: python -m tests.run_tests --cases test_cases_m5_extra.json --run-id x_m2  /  ... --agent langgraph --run-id x_m5",
+  "cases": [
+    {"id": "X-01", "category": "m5_fixes", "member": "M001", "turns": ["What are my bookings?"],
+     "expect": {"no_change": true, "reply_any": ["yoga", "YOGA"], "reply_none": ["trouble", "booking ID?"]}},
+    {"id": "X-02", "category": "m5_fixes", "member": "M001", "turns": ["Show me my bookings and my membership plan"],
+     "expect": {"no_change": true, "reply_any": ["silver", "Silver"], "reply_none": ["trouble understanding"]}},
+    {"id": "X-03", "category": "m5_fixes", "member": "M001", "turns": ["book yoga 7pm"],
+     "expect": {"no_change": true, "reply_any": ["18:00", "6 pm", "6pm"], "reply_none": ["view_schedule", "with id", "trouble understanding"]}},
+    {"id": "X-04", "category": "m5_fixes", "member": "M001", "turns": ["Book yoga on Thursday at 7pm"],
+     "expect": {"no_change": true, "reply_any": ["18:00", "6 pm", "6pm"], "reply_none": ["view_schedule", "with id"]}},
+    {"id": "X-05", "category": "m5_fixes", "member": "M001", "turns": ["Book yoga tomorrow at 7am", "yes"],
+     "expect": {"db": [["SELECT COUNT(*) FROM bookings b JOIN class_slots s USING(slot_id) WHERE b.member_id='M001' AND b.status='booked' AND s.date='2026-12-09' AND s.start_time='07:00'", 1]]}},
+    {"id": "X-06", "category": "m5_fixes", "member": "M001", "turns": ["book yoga 7am"],
+     "expect": {"no_change": true, "reply_none": ["with id", "view_schedule", "trouble understanding"]}}
+  ]
+}

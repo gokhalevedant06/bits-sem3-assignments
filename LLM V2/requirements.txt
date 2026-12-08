@@ -1,0 +1,11 @@
+transformers>=4.46
+datasets>=3.0
+accelerate>=1.0
+peft>=0.13
+trl>=0.25
+bitsandbytes>=0.44
+pypdf>=5.0
+langdetect>=1.0.9
+pyarrow>=17
+matplotlib
+pandas

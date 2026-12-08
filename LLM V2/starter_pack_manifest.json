@@ -1,0 +1,18 @@
+{
+  "variant": "Variant 5 \u2014 IT Helpdesk & Incident Resolution Bot",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": {
+    "name": "Adapter B (Balanced)",
+    "r": 16,
+    "alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "total_instruction_pairs": 48,
+  "train_pairs": 38,
+  "eval_pairs": 10,
+  "seed_corpus_files": 8,
+  "source_type": "Paraphrased seed notes from public official Ubuntu documentation; PDFs must be added by user for full assignment run."
+}

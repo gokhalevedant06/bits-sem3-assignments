@@ -1,0 +1,5 @@
+openai==3.65.0
+tiktoken==0.14.0
+python-dotenv==1.2.4
+langgraph==1.2.25                # Method 5 only (--agent langgraph)
+langgraph-checkpoint-sqlite==3.1.3
